@@ -93,6 +93,11 @@ Gate 0 形态确认  →  Gate 1 需求冻结(CP1)  →  Gate 2 架构∥原型(
 ```
 business-system-team/
 ├── .codebuddy-plugin/plugin.json       # 专家包配置（9 agents, 9 members, v4.3.3）
+├── .claude-plugin/plugin.json           # Claude Code 清单（同源，字段精简）
+├── .codex/agents/*.toml                 # Codex 子代理定义（由 sync-adapters.py 生成）
+├── .agents/skills/                      # Codex / 通用技能发现路径（软链到 skills/）
+├── AGENTS.md                            # Codex 项目级指引（调用顺序与纪律）
+├── scripts/sync-adapters.py             # md → TOML 同步脚本（支持 --check）
 ├── settings.json
 ├── agents/                              # 9 个 Agent 提示词（1 主理人 + 8 常驻，与 agents[] 严格一致）
 ├── skills/
@@ -164,7 +169,58 @@ business-system-team/
 
 ## 安装与使用
 
-在 WorkBuddy 中：左侧【专家 · 技能 · 连接器】→【专家】→【我的专家】导入本包，或由开放平台安装后直接召唤。
+### 平台支持一览
+
+| 平台 | 安装方式 | 多代理能力 | 改造量 |
+|------|----------|-----------|--------|
+| WorkBuddy / CodeBuddy | 导入本包（原生格式） | 9 位成员可真并行 spawn | 无 |
+| Claude Code | `--plugin-dir` 或 marketplace | 9 位成员可真并行 spawn | 无（多一份 `.claude-plugin`） |
+| OpenAI Codex | 拷 `.codex/agents/*.toml` + `.agents/skills/` | 自定义子代理，可并行但无成员身份 | TOML 由脚本生成 |
+| DeepSeek Harness | 装 `experts-management` 插件，目录丢进 `~/.dsh/experts/` | 仅注入队长人设，成员不并行 | 无 |
+| 豆包工作 | 技能上传 + 9 个伙伴 + 工作小队 | 小队协作，成员上下文收窄 | 需拆分 |
+
+> 天花板说明：只有 WorkBuddy 和 Claude Code 能真正拉起 8 个成员各自独立产出。其余平台的"多代理"是角色注入，门禁流程仍会走，但"成员各交自己产出、评审官独立复审"这类纪律会被稀释。
+
+### WorkBuddy / CodeBuddy
+
+左侧【专家 · 技能 · 连接器】→【专家】→【我的专家】导入本包，或由开放平台安装后直接召唤。
+
+### Claude Code
+
+清单已备好（`.claude-plugin/plugin.json`），直接加载本地插件即可：
+
+```bash
+claude --plugin-dir /path/to/business-system-team
+```
+
+`agents/*.md` 里的 `name` / `description` / `maxTurns` / `skills` 都是 Claude Code 认识的字段；`displayName` / `profession` 是 WorkBuddy 扩展字段，会被忽略，不影响使用。
+
+### OpenAI Codex
+
+Codex 不认 `plugin.json` 和 `agents/*.md`，走两条路：
+
+1. 子代理：把 `.codex/agents/*.toml` 拷到项目的 `.codex/agents/`（项目级）或 `~/.codex/agents/`（个人级）
+2. 技能：`.agents/skills/` 已软链到 `skills/`，项目级生效；个人级则拷到 `~/.agents/skills/`
+
+根目录的 `AGENTS.md` 会被 Codex 自动读取，里面写了调用顺序与纪律。TOML 是生成物，别手改——改 `agents/*.md` 后跑 `python3 scripts/sync-adapters.py`。
+
+> Windows 克隆时软链可能失效（`git clone` 需开启符号链接支持）。兜底：把 `skills/software-studio`、`skills/expert-kit` 直接复制到 `.agents/skills/` 下。
+
+### DeepSeek Harness
+
+装社区插件 `experts-management`，它认 WorkBuddy 的专家格式并支持 `expertType: team`：
+
+```bash
+cp -r business-system-team ~/.dsh/experts/
+```
+
+注入时使用队长（齐活林）的角色定义，8 位成员不会真的起进程，所以更接近"一个懂 SOP 的队长"而非"9 人团队"。
+
+### 豆包工作
+
+豆包没有专家团包格式，要拆成三层：技能页上传 `skills/software-studio` 与 `skills/expert-kit`；工作伙伴页为 9 个角色各建一个伙伴（指令粘 `agents/*.md` 正文）；小队只能在网页端「豆包工作伙伴」组建，协作模板建议选「接力」。
+
+---
 
 导入后直接对话即可，专家团会先做服务半径判定（Gate 0.5）与形态确认（Gate 0），再决定是否接单与如何开工。
 
@@ -186,6 +242,7 @@ business-system-team/
 
 ## 版本
 
+- **仓库版（v4.3.3 + 多平台适配，未改版本号）**：新增适配层，插件核心未变——① `.claude-plugin/plugin.json`，Claude Code 可直接 `--plugin-dir` 加载；② `.codex/agents/*.toml` 9 个 Codex 子代理定义，由 `scripts/sync-adapters.py` 从 `agents/*.md` 生成（幂等，支持 `--check`）；③ `.agents/skills/` 软链到 `skills/`，供 Codex 发现；④ 根目录 `AGENTS.md` 说明调用顺序与纪律；⑤ README 补五平台安装对照与能力天花板说明。仓库版还附带 `.github/workflows/tests.yml`（包结构校验 + 三套测试 × py3.12/3.13）。
 - **v4.3.3**：上传实测暴露的平台硬规则修复——平台要求 `agents[]` 严格等于 `leadAgent + memberAgents`，不许额外 Agent 声明（首次上传报 `./agents/security-specialist.md` 多余）。把 11 位按需专家从 `agents/` 迁到 `skills/expert-kit/pool/` 成为**角色卡**（内容不丢、命中由常驻成员加载执行），`agents[]` 收紧为 9；主理人 SOP、组织手册与三版 README 诚实标注这一能力边界，不再把角色卡说成独立 Agent。
 - **v4.3.2**：上架提交前可信度修复——版本说明第⑦条明确 CI 仅在 GitHub 仓库版提供、插件包不含（避免包内声明无法验证，与"严禁口头说已完成"的纪律冲突）；`plugin.json` 增加 `license: MIT` 元数据，使上架页正确显示许可。
 - **v4.3.1**：上架审计修复——① 修复端侧工程师引用不存在的方法论文件（真实断链）；② 补 MIT LICENSE 并统一中英 README 许可口径；③ REPORT.md 补 Gate 4/5 章节，修复打包漏 `.studio-progress` 隐藏目录（5 份证据现已进包）；④ 前端登录加 JSON 解析兜底，静态预览不再报错；⑤ 修 README 错字与过期表述；⑥ 评测集跑首次真实基线（18/20，含诚实扣分），措辞与实际状态对齐；⑦ 补全工程基础设施（GitHub 仓库版提供 Actions 三套测试 CI，插件包不含 CI；含 .gitignore、移除占位邮箱）。三套测试 129/129 全绿。

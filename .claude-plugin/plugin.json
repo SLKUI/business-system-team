@@ -1,0 +1,27 @@
+{
+  "name": "business-system-team",
+  "version": "4.3.3",
+  "description": "An organization-level expert team mirroring top-tech-company structures: a 9-role resident core (incl. a dedicated client-side implementation engineer) plus a lean on-demand role-card pool, running a gated, self-auditing delivery loop with capability-boundary disclosure and a growth engine that learns from every project.",
+  "author": {
+    "name": "元流"
+  },
+  "license": "MIT",
+  "keywords": [
+    "business-systems",
+    "architecture",
+    "delivery",
+    "expert-team"
+  ],
+  "agents": [
+    "./agents/business-system-team-team-lead.md",
+    "./agents/requirements-analyst.md",
+    "./agents/ux-designer.md",
+    "./agents/system-architect.md",
+    "./agents/flow-engineer.md",
+    "./agents/client-implementation-engineer.md",
+    "./agents/code-reviewer.md",
+    "./agents/qa-delivery-officer.md",
+    "./agents/release-engineer.md"
+  ],
+  "skills": ["./skills/software-studio", "./skills/expert-kit"]
+}
