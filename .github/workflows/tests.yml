@@ -33,7 +33,7 @@ jobs:
         run: |
           python3 scripts/sync-adapters.py --check
           python3 - <<'PY'
-          import json, os, sys
+          import json, os, re, sys
           # 两份清单必须同版本、同 agents 数量
           cb = json.load(open('.codebuddy-plugin/plugin.json', encoding='utf-8'))
           cc = json.load(open('.claude-plugin/plugin.json', encoding='utf-8'))
@@ -42,6 +42,13 @@ jobs:
               print("VERSION MISMATCH"); sys.exit(1)
           if len(cb['agents']) != len(cc['agents']):
               print("AGENTS COUNT MISMATCH"); sys.exit(1)
+          # CITATION.cff 版本必须与清单一致
+          cff = open('CITATION.cff', encoding='utf-8').read()
+          m = re.search(r'^version:\s*(.+)$', cff, re.MULTILINE)
+          cff_ver = m.group(1).strip().strip('"') if m else None
+          print(f"citation={cff_ver}")
+          if cff_ver != cb['version']:
+              print("CITATION VERSION MISMATCH: 改版本号时记得同步 CITATION.cff"); sys.exit(1)
           # Codex 技能发现路径必须存在且可读
           for name in ('software-studio', 'expert-kit'):
               if not os.path.isfile(f'.agents/skills/{name}/SKILL.md'):

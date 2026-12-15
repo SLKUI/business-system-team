@@ -7,6 +7,26 @@
 [![Platform](https://img.shields.io/badge/platform-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex-purple.svg)](#平台支持一览)
 [![Type](https://img.shields.io/badge/type-Team%20Expert-green.svg)](https://open.workbuddy.cn)
 
+<p align="center">
+  <a href="https://github.com/SLKUI/business-system-team/releases/latest">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%80%E9%94%AE%E5%AF%BC%E5%85%A5-%E4%B8%93%E5%AE%B6%E5%8C%85%20zip-2ea44f?style=for-the-badge" alt="下载专家包 zip">
+  </a>
+</p>
+
+**30 秒装好**（三选一）：
+
+```bash
+# Claude Code
+git clone https://github.com/SLKUI/business-system-team.git && claude --plugin-dir ./business-system-team
+
+# OpenAI Codex
+git clone https://github.com/SLKUI/business-system-team.git && cp -r business-system-team/.codex/agents ~/.codex/agents/
+
+# WorkBuddy / 豆包工作：点上面的按钮下载 zip，在客户端里导入
+```
+
+其余平台见 [安装与使用](#安装与使用)。
+
 ## 为什么存在
 
 用 AI 做软件，最常见的失败不是"写不出代码"，而是三件事：

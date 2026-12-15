@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "如果你在项目、文章或产品中使用了本专家团，请按以下格式引用。"
+title: "业务系统构建专家团 (Business System Building Team)"
+abstract: >-
+  一个组织化的 AI 专家团：9 位常驻角色（交付总监、需求分析师、交互设计师、架构设计师、
+  主线工程师、端侧实现工程师、代码评审官、质量交付官、交付打包官）加 11 张按需角色卡，
+  按门禁式交付流程把一句话需求打磨成可上线、可验收的业务系统，并带能力边界声明与成长引擎。
+  支持 WorkBuddy / CodeBuddy、Claude Code、OpenAI Codex、DeepSeek Harness 与豆包工作。
+authors:
+  - name: "元流 (yuanliu)"
+version: 4.4.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/SLKUI/business-system-team"
+url: "https://github.com/SLKUI/business-system-team"
+keywords:
+  - AI agents
+  - multi-agent
+  - expert team
+  - agent skills
+  - software delivery
+  - business systems
+  - prompt engineering
+type: software
