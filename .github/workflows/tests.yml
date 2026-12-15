@@ -1,0 +1,57 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  expert-package:
+    name: 包结构校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验 plugin.json 与 agents 目录一致
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          p = json.load(open('.codebuddy-plugin/plugin.json', encoding='utf-8'))
+          listed = sorted(p['agents'])
+          actual = sorted('./agents/' + f for f in os.listdir('agents') if f.endswith('.md'))
+          print(f"version={p['version']} license={p.get('license')} agents={len(listed)}")
+          if listed != actual:
+              print("MISMATCH", set(listed) ^ set(actual)); sys.exit(1)
+          missing = [m['avatar'] for m in p['members'] if not os.path.exists(m['avatar'])]
+          if missing:
+              print("MISSING AVATAR", missing); sys.exit(1)
+          PY
+
+  runtime-tests:
+    name: 三套测试（py${{ matrix.python }}）
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: runtime-test/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 编译检查
+        run: python -m py_compile *.py
+      - name: 落库种子数据
+        run: python seed.py
+      - name: E2E 主链路
+        run: python test_e2e.py
+      - name: 独立 QA
+        run: python test_qa_independent.py
+      - name: 前端 E2E
+        run: python test_frontend_e2e.py
