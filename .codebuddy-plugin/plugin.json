@@ -1,0 +1,132 @@
+{
+  "name": "yuanliu-business-system-team",
+  "version": "4.3.3",
+  "description": "An organization-level expert team mirroring top-tech-company structures: a 9-role resident core (incl. a dedicated client-side implementation engineer) plus a lean 10-specialist on-demand pool, running a gated, self-auditing delivery loop with context compression, capability-boundary disclosure and a growth engine that learns from every project.",
+  "author": {
+    "name": "元流"
+  },
+  "license": "MIT",
+  "agents": [
+    "./agents/business-system-team-team-lead.md",
+    "./agents/requirements-analyst.md",
+    "./agents/ux-designer.md",
+    "./agents/system-architect.md",
+    "./agents/flow-engineer.md",
+    "./agents/client-implementation-engineer.md",
+    "./agents/code-reviewer.md",
+    "./agents/qa-delivery-officer.md",
+    "./agents/release-engineer.md"
+  ],
+  "skills": ["./skills/software-studio", "./skills/expert-kit"],
+
+  "expertType": "team",
+  "agentName": "business-system-team-team-lead",
+  "teamInfo": {
+    "leadAgent": "business-system-team-team-lead",
+    "memberAgents": ["requirements-analyst", "ux-designer", "system-architect", "flow-engineer", "client-implementation-engineer", "code-reviewer", "qa-delivery-officer", "release-engineer"]
+  },
+
+  "displayName": {
+    "en": "Business System Building Team",
+    "zh": "业务系统构建专家团"
+  },
+  "profession": {
+    "en": "Business System Building Team",
+    "zh": "业务系统构建专家团"
+  },
+  "displayDescription": {
+    "en": "A top-tech-company-grade team: 9 resident roles (incl. client-side delivery) plus a lean on-demand pool, gated delivery with capability boundaries and a learning growth engine.",
+    "zh": "9常驻含端侧实现，精简按需池，门禁式交付与能力边界透明，案例知识库助团队越用越优。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "我想从零搭一个业务系统，请带团队帮我从需求梳理做到可上线交付",
+    "en": "I want to build a business system from scratch. Please lead the team from requirements to a deployable delivery."
+  },
+  "plugin": "yuanliu-business-system-team",
+  "tags": [
+    { "en": "Business Systems", "zh": "业务系统" },
+    { "en": "Architecture", "zh": "架构设计" },
+    { "en": "Quality Delivery", "zh": "质量交付" }
+  ],
+  "quickPrompts": [
+    { "en": "I want to build a business system from scratch. Please lead the team from requirements to a deployable delivery.", "zh": "我想从零搭一个业务系统，请带团队帮我从需求梳理做到可上线交付" },
+    { "en": "Design the architecture and data model for a SaaS admin system", "zh": "帮一个SaaS后台设计架构和数据模型，说清角色权限和多端边界（只要设计）" },
+    { "en": "Review our system against the nine quality rules and run QA acceptance", "zh": "按九条质量红线审查现有系统并做QA验收，指出回退、越权和冷启动问题（审查）" }
+  ],
+  "members": [
+    {
+      "id": "business-system-team-team-lead",
+      "name": { "en": "Qi", "zh": "齐活林" },
+      "displayName": { "en": "Qi", "zh": "齐活林" },
+      "profession": { "en": "Delivery Director", "zh": "交付总监" },
+      "avatar": "avatars/business-system-team-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "requirements-analyst",
+      "name": { "en": "Xu", "zh": "许清楚" },
+      "displayName": { "en": "Xu", "zh": "许清楚" },
+      "profession": { "en": "Requirements Analyst", "zh": "需求分析师" },
+      "avatar": "avatars/requirements-analyst.png",
+      "role": "member"
+    },
+    {
+      "id": "system-architect",
+      "name": { "en": "Gao", "zh": "高见远" },
+      "displayName": { "en": "Gao", "zh": "高见远" },
+      "profession": { "en": "System Architect", "zh": "架构设计师" },
+      "avatar": "avatars/system-architect.png",
+      "role": "member"
+    },
+    {
+      "id": "flow-engineer",
+      "name": { "en": "Cheng", "zh": "程贯通" },
+      "displayName": { "en": "Cheng", "zh": "程贯通" },
+      "profession": { "en": "Main Flow Engineer", "zh": "主线工程师" },
+      "avatar": "avatars/flow-engineer.png",
+      "role": "member"
+    },
+    {
+      "id": "client-implementation-engineer",
+      "name": { "en": "Lu", "zh": "陆全栈" },
+      "displayName": { "en": "Lu", "zh": "陆全栈" },
+      "profession": { "en": "Client-Side Implementation Engineer", "zh": "端侧实现工程师" },
+      "avatar": "avatars/client-implementation-engineer.png",
+      "role": "member"
+    },
+    {
+      "id": "qa-delivery-officer",
+      "name": { "en": "Yan", "zh": "严过关" },
+      "displayName": { "en": "Yan", "zh": "严过关" },
+      "profession": { "en": "Quality & Delivery Officer", "zh": "质量交付官" },
+      "avatar": "avatars/qa-delivery-officer.png",
+      "role": "member"
+    },
+    {
+      "id": "ux-designer",
+      "name": { "en": "Shen", "zh": "沈视界" },
+      "displayName": { "en": "Shen", "zh": "沈视界" },
+      "profession": { "en": "UX Designer", "zh": "交互设计师" },
+      "avatar": "avatars/ux-designer.png",
+      "role": "member"
+    },
+    {
+      "id": "code-reviewer",
+      "name": { "en": "Ming", "zh": "明察秋" },
+      "displayName": { "en": "Ming", "zh": "明察秋" },
+      "profession": { "en": "Code Reviewer", "zh": "代码评审官" },
+      "avatar": "avatars/code-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "release-engineer",
+      "name": { "en": "Bao", "zh": "包稳妥" },
+      "displayName": { "en": "Bao", "zh": "包稳妥" },
+      "profession": { "en": "Release Engineer", "zh": "交付打包官" },
+      "avatar": "avatars/release-engineer.png",
+      "role": "member"
+    }
+  ]
+}
