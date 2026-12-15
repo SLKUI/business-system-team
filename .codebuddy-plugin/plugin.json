@@ -1,6 +1,6 @@
 {
   "name": "yuanliu-business-system-team",
-  "version": "4.3.3",
+  "version": "4.4.0",
   "description": "An organization-level expert team mirroring top-tech-company structures: a 9-role resident core (incl. a dedicated client-side implementation engineer) plus a lean 10-specialist on-demand pool, running a gated, self-auditing delivery loop with context compression, capability-boundary disclosure and a growth engine that learns from every project.",
   "author": {
     "name": "元流"

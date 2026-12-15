@@ -2,8 +2,9 @@
 
 > 一个具备「感知 → 规划 → 执行 → 审视 → 进化」闭环的组织化 AI 专家团。对标腾讯/字节/苹果的六大部门编制：9 位常驻 Agent + 11 张按需角色卡，把一句话想法打磨成**用户真正想要、且能上线**的业务系统——哪怕你完全不懂技术。
 
-[![Version](https://img.shields.io/badge/version-4.3.3-blue.svg)](https://github.com)
-[![Platform](https://img.shields.io/badge/platform-WorkBuddy-purple.svg)](https://workbuddy.cn)
+[![Version](https://img.shields.io/badge/version-4.4.0-blue.svg)](https://github.com/SLKUI/business-system-team/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex-purple.svg)](#平台支持一览)
 [![Type](https://img.shields.io/badge/type-Team%20Expert-green.svg)](https://open.workbuddy.cn)
 
 ## 为什么存在
@@ -92,7 +93,7 @@ Gate 0 形态确认  →  Gate 1 需求冻结(CP1)  →  Gate 2 架构∥原型(
 
 ```
 business-system-team/
-├── .codebuddy-plugin/plugin.json       # 专家包配置（9 agents, 9 members, v4.3.3）
+├── .codebuddy-plugin/plugin.json       # 专家包配置（9 agents, 9 members, v4.4.0）
 ├── .claude-plugin/plugin.json           # Claude Code 清单（同源，字段精简）
 ├── .codex/agents/*.toml                 # Codex 子代理定义（由 sync-adapters.py 生成）
 ├── .agents/skills/                      # Codex / 通用技能发现路径（软链到 skills/）
@@ -242,7 +243,7 @@ cp -r business-system-team ~/.dsh/experts/
 
 ## 版本
 
-- **仓库版（v4.3.3 + 多平台适配，未改版本号）**：新增适配层，插件核心未变——① `.claude-plugin/plugin.json`，Claude Code 可直接 `--plugin-dir` 加载；② `.codex/agents/*.toml` 9 个 Codex 子代理定义，由 `scripts/sync-adapters.py` 从 `agents/*.md` 生成（幂等，支持 `--check`）；③ `.agents/skills/` 软链到 `skills/`，供 Codex 发现；④ 根目录 `AGENTS.md` 说明调用顺序与纪律；⑤ README 补五平台安装对照与能力天花板说明。仓库版还附带 `.github/workflows/tests.yml`（包结构校验 + 三套测试 × py3.12/3.13）。
+- **v4.4.0**：多平台适配（minor）——插件核心行为不变，新增跨宿主能力：① `.claude-plugin/plugin.json`，Claude Code 可直接 `--plugin-dir` 加载；② `.codex/agents/*.toml` 9 个 Codex 子代理定义，由 `scripts/sync-adapters.py` 从 `agents/*.md` 生成（幂等，支持 `--check`）；③ `.agents/skills/` 软链到 `skills/`，供 Codex 自动发现；④ 根目录 `AGENTS.md` 声明调用顺序与纪律；⑤ README 补五平台安装对照与能力天花板说明（只有 WorkBuddy / Claude Code 能真并行 spawn 成员）；⑥ CI 新增适配层同步校验。仓库版继续附带 `.github/workflows/tests.yml`。
 - **v4.3.3**：上传实测暴露的平台硬规则修复——平台要求 `agents[]` 严格等于 `leadAgent + memberAgents`，不许额外 Agent 声明（首次上传报 `./agents/security-specialist.md` 多余）。把 11 位按需专家从 `agents/` 迁到 `skills/expert-kit/pool/` 成为**角色卡**（内容不丢、命中由常驻成员加载执行），`agents[]` 收紧为 9；主理人 SOP、组织手册与三版 README 诚实标注这一能力边界，不再把角色卡说成独立 Agent。
 - **v4.3.2**：上架提交前可信度修复——版本说明第⑦条明确 CI 仅在 GitHub 仓库版提供、插件包不含（避免包内声明无法验证，与"严禁口头说已完成"的纪律冲突）；`plugin.json` 增加 `license: MIT` 元数据，使上架页正确显示许可。
 - **v4.3.1**：上架审计修复——① 修复端侧工程师引用不存在的方法论文件（真实断链）；② 补 MIT LICENSE 并统一中英 README 许可口径；③ REPORT.md 补 Gate 4/5 章节，修复打包漏 `.studio-progress` 隐藏目录（5 份证据现已进包）；④ 前端登录加 JSON 解析兜底，静态预览不再报错；⑤ 修 README 错字与过期表述；⑥ 评测集跑首次真实基线（18/20，含诚实扣分），措辞与实际状态对齐；⑦ 补全工程基础设施（GitHub 仓库版提供 Actions 三套测试 CI，插件包不含 CI；含 .gitignore、移除占位邮箱）。三套测试 129/129 全绿。
@@ -258,4 +259,11 @@ cp -r business-system-team ~/.dsh/experts/
 
 ## 许可
 
-MIT — 见 [LICENSE](LICENSE)。专家包头像由 AI 生成，可随本项目自由使用与分发。
+**MIT License**（SPDX：`MIT`）— 全文见 [LICENSE](LICENSE)。
+
+- 版权：Copyright (c) 2026 元流 (yuanliu)
+- 你可以：商用、修改、分发、私有化部署，无需付费
+- 你需要：保留版权声明与许可声明（`LICENSE` 随包分发即可）
+- 你不可以：要求作者为使用后果承担责任
+- 元数据一致：`.codebuddy-plugin/plugin.json` 与 `.claude-plugin/plugin.json` 均声明 `"license": "MIT"`，平台页与 GitHub 侧栏均会显示 MIT
+- 专家包头像由 AI 生成，可随本项目自由使用与分发
